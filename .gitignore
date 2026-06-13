@@ -1,2 +1,5 @@
 .pio
+/.vscode
 /pcb/gerbers/
+/.junie
+/pcb/ktest-backups

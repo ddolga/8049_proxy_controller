@@ -12,13 +12,15 @@ constexpr uint8_t INTERNAL_LED_PIN = 17;
 constexpr uint8_t MCP_STATUS_LED_PIN = 4;
 constexpr unsigned long STATUS_BLINK_MS = 500;
 
+constexpr uint8_t PRO_MICRO_ROW_PINS[] = {4};
 constexpr uint8_t MCP_ROW_PINS[] = {8, 9, 10, 11, 12, 13, 14, 15};
 constexpr uint8_t MCP_COL_PINS[] = {0, 1, 2, 3, 4, 5, 6, 7};
 constexpr uint8_t PRO_MICRO_COL_PINS[] = {10, 16, 14, 15, 18, 19, 20};
 constexpr uint8_t MCP_ROW_COUNT = 8;
 constexpr uint8_t MCP_COL_COUNT = 8;
+constexpr uint8_t PRO_MICRO_ROW_COUNT = 1;
 constexpr uint8_t PRO_MICRO_COL_COUNT = 7;
-constexpr uint8_t ROW_COUNT = MCP_ROW_COUNT;
+constexpr uint8_t ROW_COUNT = MCP_ROW_COUNT + PRO_MICRO_ROW_COUNT;
 constexpr uint8_t COL_COUNT = MCP_COL_COUNT + PRO_MICRO_COL_COUNT;
 
 bool keyState[ROW_COUNT][COL_COUNT] = {};
@@ -46,14 +48,35 @@ void sendKeyCoords(int col, int row) {
 }
 
 const uint16_t keyMap[ROW_COUNT][COL_COUNT] = {
-    {0, 0, 0, 0, 0, KEY_SPACE, 0, 0, 0, 0, KEY_LEFT_ARROW, KEY_DOWN_ARROW, KEY_RIGHT_ARROW, KEY_PAD_00, KEYPAD_0,  },
-    {0, 0, KEYPAD_3, KEYPAD_5, KEYPAD_6, KEYPAD_2, KEYPAD_8, KEYPAD_9, KEYPAD_7, KEYPAD_TAB, 0, 0, 0, 0, KEY_BACKSPACE,  },
-    {0, 0, KEYPAD_ENTER, KEYPAD_SUBTRACT, KEYPAD_COMMA, KEYPAD_DOT, 0, 0, 0, 0, 0, 0, 0, 0, KEY_F16,  },
-    {KEY_F1, KEY_F2, KEY_F3, KEY_F4, KEY_F5, KEY_F6, KEY_F7, KEY_F8, KEY_F9, KEY_F10, KEY_F11, KEY_F12, KEY_F13, KEY_F14, KEY_F15,  },
-    {KEY_ESC, KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0, KEY_MINUS, KEY_EQUAL, KEY_TILDE, KEY_BACKSLASH,  },
-    {KEY_TAB, KEY_Q, KEY_W, KEY_E, KEY_R, KEY_T, KEY_Y, KEY_U, KEY_I, KEY_O, KEY_P, KEY_LEFT_BRACE, KEY_RIGHT_BRACE, KEY_ENTER, 0,  },
-    {KEY_CAPS_LOCK, KEY_A, KEY_S, KEY_D, KEY_F, KEY_G, KEY_H, KEY_J, KEY_K, KEY_L, KEY_SEMICOLON, KEY_QUOTE, 0, 0, KEYPAD_4,  },
-    {0, KEY_Z, KEY_X, KEY_C, KEY_V, KEY_B, KEY_N, KEY_M, KEY_COMMA, KEY_PERIOD, KEY_SLASH, KEY_UP_ARROW, 0, KEYPAD_CLEAR_ENTRY, KEYPAD_1, }
+    {0, 0, 0, 0, 0, KEY_SPACE, 0, 0, 0, 0, KEY_LEFT_ARROW, KEY_DOWN_ARROW, KEY_RIGHT_ARROW, KEY_PAD_00, KEYPAD_0,},
+    {
+        0, 0, KEYPAD_3, KEYPAD_5, KEYPAD_6, KEYPAD_2, KEYPAD_8, KEYPAD_9, KEYPAD_7, KEYPAD_TAB, 0, 0, 0, 0,
+        KEY_BACKSPACE,
+    },
+    {0, 0, KEYPAD_ENTER, KEYPAD_SUBTRACT, KEYPAD_COMMA, KEYPAD_DOT, 0, 0, 0, 0, 0, 0, 0, 0, KEY_F16,},
+    {
+        KEY_F1, KEY_F2, KEY_F3, KEY_F4, KEY_F5, KEY_F6, KEY_F7, KEY_F8, KEY_F9, KEY_F10, KEY_F11, KEY_F12, KEY_F13,
+        KEY_F14, KEY_F15,
+    },
+    {
+        KEY_ESC, KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0, KEY_MINUS, KEY_EQUAL, KEY_TILDE,
+        KEY_BACKSLASH,
+    },
+    {
+        KEY_TAB, KEY_Q, KEY_W, KEY_E, KEY_R, KEY_T, KEY_Y, KEY_U, KEY_I, KEY_O, KEY_P, KEY_LEFT_BRACE, KEY_RIGHT_BRACE,
+        KEY_ENTER, 0,
+    },
+    {
+        KEY_CAPS_LOCK, KEY_A, KEY_S, KEY_D, KEY_F, KEY_G, KEY_H, KEY_J, KEY_K, KEY_L, KEY_SEMICOLON, KEY_QUOTE, 0, 0,
+        KEYPAD_4,
+    },
+    {
+        0, KEY_Z, KEY_X, KEY_C, KEY_V, KEY_B, KEY_N, KEY_M, KEY_COMMA, KEY_PERIOD, KEY_SLASH, KEY_UP_ARROW, 0,
+        KEYPAD_CLEAR_ENTRY, KEYPAD_1,
+    },
+    {
+        0, 0, 0, 0, IS_FN, KEY_LEFT_CTRL, KEY_RIGHT_SHIFT, KEY_LEFT_SHIFT, 0, 0, 0, 0, 0, 0, 0,
+    }
 };
 
 void releaseColumn(uint8_t colIndex) {
@@ -79,11 +102,20 @@ void driveColumnLow(uint8_t colIndex) {
 }
 
 bool readRowPressed(uint8_t rowIndex) {
-    const uint8_t mcpRow = MCP_ROW_PINS[rowIndex];
-    return mcp.digitalRead(mcpRow) == LOW;
+    if (rowIndex < MCP_ROW_COUNT) {
+        const uint8_t mcpRow = MCP_ROW_PINS[rowIndex];
+        return mcp.digitalRead(mcpRow) == LOW;
+    }
+
+    const uint8_t mcpIndex = rowIndex - MCP_ROW_COUNT;
+    const uint8_t mcpRow = PRO_MICRO_ROW_PINS[mcpIndex];
+    return digitalRead(mcpRow) == LOW;
 }
 
 void initMatrixPins() {
+    for (uint8_t i = 0; i < PRO_MICRO_ROW_COUNT; i++) {
+        pinMode(PRO_MICRO_ROW_PINS[i], INPUT_PULLUP);
+    }
     for (uint8_t i = 0; i < MCP_ROW_COUNT; i++) {
         mcp.pinMode(MCP_ROW_PINS[i], INPUT_PULLUP);
     }
@@ -102,8 +134,8 @@ void handleKeyPress(uint16_t key, bool pressed) {
     // } else if (key & IS_FN) {
     //     // Handle FN key if needed (layer management)
     // } else {
-        if (pressed) BootKeyboard.press(KeyboardKeycode(key));
-        else BootKeyboard.release(KeyboardKeycode(key));
+    if (pressed) BootKeyboard.press(KeyboardKeycode(key));
+    else BootKeyboard.release(KeyboardKeycode(key));
     // }
 }
 

@@ -5,12 +5,16 @@
 
 Adafruit_MCP23X17 mcp;
 bool mcpInitialized = false;
+uint8_t lastLedsState = 0;
 constexpr uint8_t MCP_I2C_ADDR = 0x20;
 
 constexpr uint8_t INIT_STATUS_LED_PIN = 5;
 constexpr uint8_t INTERNAL_LED_PIN = 17;
 constexpr uint8_t MCP_STATUS_LED_PIN = 4;
 constexpr unsigned long STATUS_BLINK_MS = 500;
+
+constexpr uint8_t LATCH_CLOCK_PIN = 21;
+constexpr uint8_t CAPS_LOCK_MCP_PIN = 9;
 
 constexpr uint8_t PRO_MICRO_ROW_PINS[] = {4};
 constexpr uint8_t MCP_ROW_PINS[] = {8, 9, 10, 11, 12, 13, 14, 15};
@@ -164,12 +168,36 @@ void scanMatrix() {
     };
 }
 
+void handleCapsLockLatch() {
+    if (!mcpInitialized) return;
+
+    uint8_t currentLeds = BootKeyboard.getLeds();
+    if (currentLeds != lastLedsState) {
+        lastLedsState = currentLeds;
+        bool capsOn = (currentLeds & LED_CAPS_LOCK);
+        Serial.println("CAPS ON:" + String(capsOn));
+
+        // Set MCP pin 6 to high if Caps Lock is on, low otherwise
+        mcp.pinMode(CAPS_LOCK_MCP_PIN, OUTPUT);
+        mcp.digitalWrite(CAPS_LOCK_MCP_PIN, capsOn ? LOW : HIGH);
+
+        // Pulse Pin 21 (Clock) to capture the setting in HD74L373
+        digitalWrite(LATCH_CLOCK_PIN, HIGH);
+        delayMicroseconds(1); // Short pulse
+        digitalWrite(LATCH_CLOCK_PIN, LOW);
+
+        mcp.pinMode(CAPS_LOCK_MCP_PIN, INPUT_PULLUP);
+    }
+}
+
 void setup() {
     Serial.begin(9600);
     // On Pro Micro, we don't wait for Serial as it would block the keyboard if not connected to a PC.
 
     pinMode(INIT_STATUS_LED_PIN, OUTPUT);
     pinMode(INTERNAL_LED_PIN, OUTPUT);
+    pinMode(LATCH_CLOCK_PIN, OUTPUT);
+    digitalWrite(LATCH_CLOCK_PIN, LOW);
     pinMode(CTRL_KEY_PIN, INPUT_PULLUP);
 
     // Give some time for power to stabilize
@@ -199,6 +227,7 @@ void setup() {
     } else {
         Serial.println("MCP23017 initialized successfully.");
         mcp.pinMode(MCP_STATUS_LED_PIN, OUTPUT);
+        mcp.pinMode(CAPS_LOCK_MCP_PIN, OUTPUT);
         initMatrixPins();
     }
 }
@@ -220,6 +249,7 @@ void loop() {
     }
 
     if (mcpInitialized) {
+        handleCapsLockLatch();
         scanMatrix();
     }
     delay(1);

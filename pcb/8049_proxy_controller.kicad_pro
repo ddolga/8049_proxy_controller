@@ -485,7 +485,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "ktest.kicad_pro",
+    "filename": "8049_proxy_controller.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -645,8 +645,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "ktest.kicad_sch",
-        "name": "ktest",
+        "filename": "8049_proxy_controller.kicad_sch",
+        "name": "8049_proxy_controller",
         "uuid": "2d6d9227-3083-4af3-9dbf-a2b3e1d7adcc"
       }
     ],
@@ -656,7 +656,7 @@
   "sheets": [
     [
       "2d6d9227-3083-4af3-9dbf-a2b3e1d7adcc",
-      "ktest"
+      "8049_proxy_controller"
     ]
   ],
   "text_variables": {},

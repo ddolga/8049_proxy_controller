@@ -1,7 +1,7 @@
 {
   "permissions": {
     "allow": [
-      "Bash(find /c/Users/ddolg/CLionProjects/KTest -path *pico* -name Wire.h)"
+      "Bash(find /c/Users/ddolg/CLionProjects/8049_proxy_controller -path *pico* -name Wire.h)"
     ]
   }
 }

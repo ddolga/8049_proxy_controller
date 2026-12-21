@@ -3,4 +3,6 @@
 /pcb/gerbers/
 /.junie
 /pcb/ktest-backups
+/pcb/8049_proxy_controller-backups
+/pcb/*.lck
 /pcb/.history

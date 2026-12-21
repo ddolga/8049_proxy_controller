@@ -63,7 +63,7 @@
     "ssh_key": ""
   },
   "meta": {
-    "filename": "ktest.kicad_prl",
+    "filename": "8049_proxy_controller.kicad_prl",
     "version": 5
   },
   "net_inspector_panel": {
@@ -101,7 +101,7 @@
       103,
       74,
       103,
-      311
+      325
     ],
     "custom_group_rules": [],
     "expanded_rows": [],

@@ -43,13 +43,26 @@ and the compile-time rules are in `include/kbd_config_checks.h`.
   numbers: `GPB0..GPB5`, `R0..R12`, `0..15`. Descending ranges are allowed
   (`R5..R0`). A range of names and a range of pins must have equal lengths
   wherever they are paired.
-- **Pins**:
-  - `MCP GPA0` … `MCP GPB7` is the expander. The `MCP` word may be left out
-    when the name starts with `GP`. After `MCP` a list continues on the
-    expander: `MCP GPB7, GPB6`.
-  - `D<n>` is a Pro Micro Arduino pin (`D21`).
-  - Usable Pro Micro pins: D0, D1, D4–D10, D14–D16, D18–D21. D2/D3 are the
-    I2C bus and D17 is the Pro Micro's RX LED.
+- **Pins** can be named in any convention listed in [pins.md](pins.md),
+  which is taken from the board's netlist. Read it before resolving pins.
+  - Pro Micro: by Arduino number (`D21`, `PRO MICRO 21`), analog name
+    (`A3`), AVR port (`PF4`), ATmega32U4 chip pin (`ATMEGA PIN 39`),
+    silkscreen label (`MOSI`), or header position (`PRO MICRO PIN 20`).
+  - MCP23017: by name (`GPB1`, `MCP GPB1`), Adafruit driver number
+    (`MCP 9`), or chip pin (`MCP PIN 2`).
+  - 8049 socket: by signal (`P2.7`, `DB.1`, `T1`) or socket pin
+    (`8049 PIN 38`). These resolve to whichever controller pin reaches that
+    signal.
+  - After a chip word, a list stays on that chip: `MCP GPB7, GPB6`,
+    `MCP 15, 14`.
+  - `D<n>` is always the Arduino pin, never a port: the port is `PD<n>`.
+  - Unusable pins are errors: D2/D3 (I2C), D17 (RX LED), the MCP's
+    non-GPIO chip pins, and unwired 8049 signals such as T0.
+  - Pro Micro pins that aren't wired to the socket are valid, but they need
+    a jumper wire. Say so in the report.
+  - In the generated header and its comments, write the pin as the `.kbd`
+    wrote it, followed by what it resolved to, e.g.
+    `// P2.7 = D21`, then `pinLine(pmPin(21))`.
 
 ### Statements
 
@@ -71,7 +84,7 @@ and the compile-time rules are in `include/kbd_config_checks.h`.
 | `I2C <n> kHz[, MCP address 0x<hh>]` | Defaults 400 kHz and 0x20. Either part may appear alone (`MCP address 0x21`). |
 | `Status LED <pin>\|none` | Blinks while running. Default D5 (the board's LED1). |
 | `NumLock navigation on\|off` | Default on. With Num Lock off, the keypad digits and `.` are sent as arrows, Home, End and so on. |
-| `HID output on\|off` | Default on. `off` logs key events to serial only, for bring-up of a new keyboard. |
+| `HID output on\|off`, `Suspend HID output`, `Resume HID output` | Default on. `off` (or `Suspend HID output`) sends nothing to the PC and only logs key events to serial, for bringing up a new keyboard or chasing a bad key. `Resume HID output` is the same as `on`. Comment the line out, or use `Resume`, to type again. |
 | `Heartbeat on\|off` | Default off. Prints a status line with the scan rate every 3 s. |
 | `<Num\|Caps\|Scroll> Lock LED on <pin> active high\|active low [latched by <pin>]` | The PC's lock state on an LED. `latched by` gives a latch clock (pulsed HIGH). The data pin may then also be a matrix line, but not a select pin, mux data pin or direct key. |
 
@@ -147,7 +160,13 @@ Follow the worked example exactly. In summary, inside `namespace cfg` with
 ## Checks before writing (report each with its line number)
 
 - Exactly one `Keyboard` and one `Scan` statement.
-- Every name used is defined, and no name is defined twice.
+- Every name used is defined, and no name is defined twice. No name is
+  one of the reserved pin spellings in [pins.md](pins.md).
+- Every pin reference resolves to exactly one pin. Ask about anything
+  ambiguous, such as a bare number with no chip word, or a port-style
+  `B4`.
+- Two spellings of the same pin (e.g. `D21` and `P2.7`) count as one pin
+  for the "one job" rule.
 - Every pin is valid for the board, and no pin has two jobs. Select pins
   shared by several groups and a latched LED's data pin are the exceptions.
 - No line is both driven and read, and no line appears twice in `Scan`.

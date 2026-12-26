@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/kbish_logo.svg" alt="Kbish" width="360"></p>
+
 # 8049 proxy controller
 
 Turns a vintage terminal keyboard built around an Intel 8049 microcontroller
@@ -160,4 +162,4 @@ main pin and scan checks at compile time (`include/kbd_config_checks.h`).
 | `keyboards/` | One folder per keyboard: the `.kbish` file and its generated header |
 | `.claude/skills/kbish/` | The Kbish reference and conversion skill |
 | `pcb/` | The KiCad project for the proxy board |
-| `docs/` | The Pro Micro pinout |
+| `docs/` | The Kbish logo and the Pro Micro pinout |

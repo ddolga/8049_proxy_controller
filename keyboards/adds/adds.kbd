@@ -1,0 +1,36 @@
+# ADDS keyboard on the 8049 proxy controller.
+# Translated from the adds branch (commit fcf5cc0). Tested on the keyboard
+# with the general firmware.
+
+Keyboard "ADDS"
+
+# ---- Pins ------------------------------------------------------------------
+# Columns are driven low one at a time; rows are read.
+Assign MCP GPA0..GPA7 to C0..C7          # 8049 P2.0-P2.3, P1.0-P1.3
+Assign D10, D16, D14, D15, D18, D19 to C8..C13   # P1.4-P1.7, P2.4, P2.5
+Assign MCP GPB0..GPB7 to R0..R7          # the 8049 data bus
+
+# Ctrl is a lone switch to ground. The old firmware read it on D8, but on
+# the current controller board D8 doesn't reach the socket. The 8049's T1
+# goes to D4, so it is read there.
+Assign D4 to CTRLKEY                     # T1
+
+# ---- Scan ------------------------------------------------------------------
+# The old firmware scanned C13 too, but had no keys there.
+Scan C0..C13 by R0..R7
+
+# ---- Keys ------------------------------------------------------------------
+# Each row lists C0..C13. SF1-SF3 send F14-F16; FN does nothing yet.
+Row R0: F14 "SF1" F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 -
+Row R1: F15 "SF2" ESC 1 2 3 4 5 6 7 8 9 0 MINUS -
+Row R2: F16 "SF3" TAB Q W E R T Y U I O P LEFT_BRACE -
+Row R3: NONE "FN" LEFT_ALT CAPS_LOCK A S D F G H J K L SEMICOLON -
+Row R4: INSERT RIGHT_BRACE - - KEYPAD_7 KEYPAD_8 KEYPAD_9 KEYPAD_SUBTRACT ENTER KEYPAD_4 KEYPAD_5 KEYPAD_6 KEYPAD_COMMA -
+Row R5: EQUAL "+" TILDE BACKSPACE - DOWN LEFT RIGHT UP BACKSLASH KEYPAD_1 KEYPAD_2 KEYPAD_3 KEYPAD_ENTER -
+Row R6: F13 PRINTSCREEN SCROLL_LOCK PAUSE CONSUMER_VOLUME_MUTE "MUTE" CONSUMER_VOLUME_UP "VOL+" CONSUMER_VOLUME_DOWN "VOL-" CONSUMER_CALCULATOR "CALC" SPACE - KEYPAD_0 KEYPAD_DOT QUOTE -
+Row R7: INSERT LEFT_SHIFT Z X C V B N M COMMA PERIOD SLASH RIGHT_SHIFT -
+
+Key LEFT_CTRL "CTRL" at CTRLKEY
+
+# ---- Options ---------------------------------------------------------------
+Status LED D5

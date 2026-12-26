@@ -88,9 +88,14 @@ because they document spare pins. Mention them in your report.
   `.pio/libdeps/<env>/HID-Project/src/KeyboardLayouts/ImprovedKeylayouts.h`
   (the `KeyboardKeycode` enum). If it isn't there, it is an error, reported
   with its line.
-- `CONSUMER_<name>` is a Consumer key: write `CONSUMER | MEDIA_…` or the
-  matching `ConsumerKeycode` name from `HID-APIs/ConsumerAPI.h`. Any Consumer
-  key makes `USES_CONSUMER = true`.
+- `CONSUMER_<name>` is a Consumer key (volume, media, launch keys). Look
+  `<name>` up in the `ConsumerKeycode` enum in
+  `.pio/libdeps/<env>/HID-Project/src/HID-APIs/ConsumerAPI.h`, trying
+  `MEDIA_<name>`, then `CONSUMER_<name>`, then `HID_CONSUMER_<name>`, and
+  write `CONSUMER | <that name>`. For example, `CONSUMER_VOLUME_MUTE` becomes
+  `CONSUMER | MEDIA_VOLUME_MUTE`, and `CONSUMER_CALCULATOR` becomes
+  `CONSUMER | CONSUMER_CALCULATOR`. Its default label drops the `CONSUMER_`.
+  Any Consumer key makes `USES_CONSUMER = true`.
 - `NONE` is a key with a label that sends nothing (code 0), e.g. `NONE "FN"`
   for a key the firmware doesn't act on yet.
 - A quoted `"label"` right after a symbol replaces its log label. Labels are

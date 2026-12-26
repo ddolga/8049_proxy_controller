@@ -1,7 +1,8 @@
 // The schema a generated keyboards/<name>/keyboard_config.h fills in.
 //
-// The generated header is written by the kbd-config skill from a .kbd file.
-// It defines everything in namespace cfg using the types below, then
+// The generated header is written by the kbd-config skill from a .kbd file
+// (written in Kbish, the keyboard configuration language).
+// The header defines everything in namespace cfg using the types below, then
 // includes kbd_config_checks.h, which rejects a bad configuration at
 // compile time.
 #pragma once

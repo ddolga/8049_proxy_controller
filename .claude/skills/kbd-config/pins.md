@@ -1,7 +1,7 @@
 # Pin names on the 8049 proxy controller
 
-Every way a `.kbd` file may name a pin, and what it becomes in the generated
-header. The table is taken from the board itself
+Every way Kbish (a `.kbd` file) may name a pin, and what it becomes in the
+generated header. The table is taken from the board itself
 (`pcb/8049_proxy_controller.kicad_pcb`: U2 is the Pro Micro, U3 the
 MCP23017, and J1/J2 the 8049 socket). Each row is one pin, and every
 spelling in a row means the same pin.

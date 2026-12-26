@@ -1,8 +1,9 @@
 // General firmware for the 8049 proxy controller (Pro Micro + MCP23017).
 //
 // Everything specific to one keyboard (pins, scan, keymap, options) comes
-// from keyboard_config.h, generated from keyboards/<name>/<name>.kbd by the
-// kbd-config skill. The PlatformIO environment picks the keyboard.
+// from keyboard_config.h, generated from the Kbish file
+// keyboards/<name>/<name>.kbd by the kbd-config skill. The PlatformIO
+// environment picks the keyboard.
 #include <Arduino.h>
 #include <Wire.h>
 #include <Adafruit_MCP23X17.h>

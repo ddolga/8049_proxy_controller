@@ -1,6 +1,6 @@
 # TeleVideo keyboard on the 8049 proxy controller.
-# Translated from the televideo branch (commit 5ffc3e8); not yet tried on
-# the keyboard with the general firmware.
+# Translated from the televideo branch (commit 5ffc3e8). Tested on the
+# keyboard with the general firmware: all keys, Ctrl and the Caps Lock light.
 
 Keyboard "TeleVideo"
 

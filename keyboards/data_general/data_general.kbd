@@ -1,0 +1,33 @@
+# Data General keyboard on the 8049 proxy controller.
+# Translated from the data-general branch (commit f944638), where key
+# sending was still switched off while the matrix was being mapped. Not yet
+# tried on the keyboard with the general firmware.
+
+Keyboard "Data General"
+
+# ---- Pins ------------------------------------------------------------------
+# A 4-to-16 decoder drives the columns: GPA0-GPA3 carry the column number.
+Decoder COLDEC selects with MCP GPA0..GPA3
+Assign COLDEC outputs 0..15 to C0..C15
+
+Assign MCP GPB0..GPB6 to R0..R6
+Assign D8 to CTRLKEY                     # a lone Ctrl switch to ground
+
+# ---- Scan ------------------------------------------------------------------
+Scan C0..C15 by R0..R6
+Read R0..R6 active high
+
+# ---- Keys ------------------------------------------------------------------
+# Each row lists C0..C15.
+Row R0: - - - 1 8 BACKSPACE KEYPAD_SUBTRACT Y - KEYPAD_6 G - KEYPAD_2 V RIGHT_SHIFT KEYPAD_DOT
+Row R1: - - - 2 9 - TAB U - KEYPAD_COMMA H RETURN KEYPAD_3 B LEFT_GUI KEYPAD_ENTER
+Row R2: - - - 3 0 PRINT Q I - CAPS_LOCK J - - N - LEFT_CTRL
+Row R3: - - - 4 MINUS - W O UP A K LEFT LEFT_SHIFT M DOWN SPACE
+Row R4: - - - 5 EQUAL KEYPAD_7 E P - S L HOME Z COMMA - LEFT_ALT
+Row R5: - - - 6 - KEYPAD_8 R LEFT_BRACE KEYPAD_4 D SEMICOLON RIGHT X PERIOD KEYPAD_0 -
+Row R6: - - ESC 7 BACKSLASH KEYPAD_9 T RIGHT_BRACE KEYPAD_5 F QUOTE KEYPAD_1 C SLASH - -
+
+Key LEFT_CTRL "CTRL" at CTRLKEY
+
+# ---- Options ---------------------------------------------------------------
+Status LED D5

@@ -1,5 +1,5 @@
-// GENERATED from mai_basic_four.kbd by the kbd-config skill - do not edit.
-// Change the .kbd file and convert it again instead.
+// GENERATED from mai_basic_four.kbish by the kbish skill - do not edit.
+// Change the .kbish file and convert it again instead.
 #pragma once
 #include <Arduino.h>
 #include <HID-Project.h>

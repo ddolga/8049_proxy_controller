@@ -1,5 +1,5 @@
 # MAI Basic Four keyboard on the 8049 proxy controller.
-# Convert with the kbd-config skill into keyboard_config.h in this folder.
+# Convert with the kbish skill into keyboard_config.h in this folder.
 
 Keyboard "MAI Basic Four"
 

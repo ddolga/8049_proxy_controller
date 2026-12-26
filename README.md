@@ -16,9 +16,9 @@ matrix scan, keymap, options) is described in one file per keyboard, written
 in a small configuration language called **Kbish**:
 
 ```
-keyboards/<name>/<name>.kbd               you write this, in Kbish
+keyboards/<name>/<name>.kbish             you write this, in Kbish
         |
-        |  Claude Code, kbd-config skill
+        |  Claude Code, kbish skill
         v
 keyboards/<name>/keyboard_config.h        generated, do not edit
         |
@@ -28,7 +28,7 @@ firmware for that keyboard
 ```
 
 The generated headers are committed, so you only need Claude to add a
-keyboard or change a `.kbd` file. Building and flashing need only PlatformIO.
+keyboard or change a `.kbish` file. Building and flashing need only PlatformIO.
 
 ## Hardware
 
@@ -97,7 +97,7 @@ Without `-e`, PlatformIO builds the default, `mai_basic_four`.
 
 ## Kbish
 
-A `.kbd` file reads much like a description of the wiring. This is a
+A `.kbish` file reads much like a description of the wiring. This is a
 shortened example:
 
 ```
@@ -115,9 +115,9 @@ HID output off                       # log keys to serial only, for bring-up
 
 The full language reference is in the skill Claude uses to convert the files:
 
-- [`.claude/skills/kbd-config/SKILL.md`](.claude/skills/kbd-config/SKILL.md):
+- [`.claude/skills/kbish/SKILL.md`](.claude/skills/kbish/SKILL.md):
   the statements, key names, checks and header layout
-- [`.claude/skills/kbd-config/pins.md`](.claude/skills/kbd-config/pins.md):
+- [`.claude/skills/kbish/pins.md`](.claude/skills/kbish/pins.md):
   every way to name a pin, and where each 8049 signal goes
 
 The files in `keyboards/` are complete examples.
@@ -127,12 +127,12 @@ The files in `keyboards/` are complete examples.
 Open [Claude Code](https://claude.com/claude-code) in the root of this
 repository, where it finds the skill by itself. Ask in plain words:
 
-> Convert keyboards/televideo/televideo.kbd
+> Convert keyboards/televideo/televideo.kbish
 
 or call the skill directly:
 
 ```
-/kbd-config keyboards/televideo/televideo.kbd
+/kbish keyboards/televideo/televideo.kbish
 ```
 
 Claude checks the file and reports any problems by line number. If it is
@@ -142,12 +142,12 @@ main pin and scan checks at compile time (`include/kbd_config_checks.h`).
 
 ## Adding a keyboard
 
-1. Create `keyboards/<name>/<name>.kbd`, with `<name>` in lower case and `_`
+1. Create `keyboards/<name>/<name>.kbish`, with `<name>` in lower case and `_`
    between words. Start from the most similar existing keyboard.
 2. Put `HID output off` in it for the first run, so that a wrong keymap
    doesn't type into your PC.
 3. Ask Claude to convert it, as above.
-4. Flash it, open the serial monitor and press every key. Fix the `.kbd` file
+4. Flash it, open the serial monitor and press every key. Fix the `.kbish` file
    and convert it again until the log is right.
 5. Remove `HID output off`, convert and flash once more.
 
@@ -157,7 +157,7 @@ main pin and scan checks at compile time (`include/kbd_config_checks.h`).
 |---|---|
 | `src/` | The general firmware |
 | `include/` | The configuration types and compile-time checks |
-| `keyboards/` | One folder per keyboard: the `.kbd` file and its generated header |
-| `.claude/skills/kbd-config/` | The Kbish reference and conversion skill |
+| `keyboards/` | One folder per keyboard: the `.kbish` file and its generated header |
+| `.claude/skills/kbish/` | The Kbish reference and conversion skill |
 | `pcb/` | The KiCad project for the proxy board |
 | `docs/` | The Pro Micro pinout |

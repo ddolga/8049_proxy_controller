@@ -1,6 +1,6 @@
 // The schema a generated keyboards/<name>/keyboard_config.h fills in.
 //
-// The generated header is written by the kbd-config skill from a .kbd file
+// The generated header is written by the kbish skill from a .kbish file
 // (written in Kbish, the keyboard configuration language).
 // The header defines everything in namespace cfg using the types below, then
 // includes kbd_config_checks.h, which rejects a bad configuration at
@@ -63,7 +63,7 @@ constexpr Line decLine(uint8_t group, uint8_t output) { return {LINE_DEC_OUT, gr
 
 // ---- Keys ----------------------------------------------------------------
 // A key code is a HID-Project KeyboardKeycode, or CONSUMER | ConsumerKeycode.
-// 0 means no key (a "-" in the .kbd file, or a key with a label only).
+// 0 means no key (a "-" in the .kbish file, or a key with a label only).
 constexpr uint16_t CONSUMER = 0x8000;
 
 // A switch wired straight from a pin to ground, outside the matrix.

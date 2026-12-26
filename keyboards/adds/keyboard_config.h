@@ -1,5 +1,5 @@
-// GENERATED from adds.kbd by the kbd-config skill - do not edit.
-// Change the .kbd file and convert it again instead.
+// GENERATED from adds.kbish by the kbish skill - do not edit.
+// Change the .kbish file and convert it again instead.
 #pragma once
 #include <Arduino.h>
 #include <HID-Project.h>
@@ -92,7 +92,7 @@ constexpr uint8_t LOCK_LED_COUNT = 0;
 constexpr LockLed LOCK_LEDS[] = {{}};
 
 // ---- Keymap [drive][read] ----
-// The .kbd lists keys along the read lines (rows); transposed here:
+// The .kbish lists keys along the read lines (rows); transposed here:
 // Row R0: F14 "SF1" F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 -
 // Row R1: F15 "SF2" ESC 1 2 3 4 5 6 7 8 9 0 MINUS -
 // Row R2: F16 "SF3" TAB Q W E R T Y U I O P LEFT_BRACE -

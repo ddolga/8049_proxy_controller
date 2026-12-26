@@ -1,5 +1,5 @@
-// GENERATED from televideo.kbd by the kbd-config skill - do not edit.
-// Change the .kbd file and convert it again instead.
+// GENERATED from televideo.kbish by the kbish skill - do not edit.
+// Change the .kbish file and convert it again instead.
 #pragma once
 #include <Arduino.h>
 #include <HID-Project.h>
@@ -94,7 +94,7 @@ constexpr LockLed LOCK_LEDS[] = {
 };
 
 // ---- Keymap [drive][read] ----
-// The .kbd lists keys along the read lines (rows); transposed here:
+// The .kbish lists keys along the read lines (rows); transposed here:
 // Row R0: - - - - - SPACE - - - - LEFT_ARROW DOWN_ARROW RIGHT_ARROW PAD_00 KEYPAD_0
 // Row R1: - - KEYPAD_3 KEYPAD_5 KEYPAD_6 KEYPAD_2 KEYPAD_8 KEYPAD_9 KEYPAD_7 KEYPAD_TAB - - - - BACKSPACE
 // Row R2: - - KEYPAD_ENTER KEYPAD_SUBTRACT KEYPAD_COMMA KEYPAD_DOT - - - - - - - - F16

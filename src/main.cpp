@@ -2,7 +2,7 @@
 //
 // Everything specific to one keyboard (pins, scan, keymap, options) comes
 // from keyboard_config.h, generated from the Kbish file
-// keyboards/<name>/<name>.kbd by the kbd-config skill. The PlatformIO
+// keyboards/<name>/<name>.kbish by the kbish skill. The PlatformIO
 // environment picks the keyboard.
 #include <Arduino.h>
 #include <Wire.h>

@@ -1,6 +1,6 @@
 # Pin names on the 8049 proxy controller
 
-Every way Kbish (a `.kbd` file) may name a pin, and what it becomes in the
+Every way Kbish (a `.kbish` file) may name a pin, and what it becomes in the
 generated header. The table is taken from the board itself
 (`pcb/8049_proxy_controller.kicad_pcb`: U2 is the Pro Micro, U3 the
 MCP23017, and J1/J2 the 8049 socket). Each row is one pin, and every
@@ -14,7 +14,7 @@ mistaken for anything else. A bare number always needs its chip word.
 
 The picture `docs/promicro_pinout.png` shows the same pins with every label.
 Its `T0` is the ATmega's timer input on PD7 (Arduino 6), which is not the
-8049's T0. In a `.kbd` file, `T0` and `T1` always mean the 8049 signals.
+8049's T0. In a `.kbish` file, `T0` and `T1` always mean the 8049 signals.
 
 | Arduino | `D` name | AVR port | Chip pin | Silkscreen | Analog | Header pin | On the board | Usable |
 |---|---|---|---|---|---|---|---|---|
@@ -51,7 +51,7 @@ Accepted forms:
 - `PRO MICRO PIN 7` / `PM PIN 7`, by header position 1–24.
 
 **Watch out:** the KiCad footprint and some pinout cards label the pads by
-port without the `P` (`D4`, `D7`, `B4`, `C6`). In a `.kbd` file, `D<n>`
+port without the `P` (`D4`, `D7`, `B4`, `C6`). In a `.kbish` file, `D<n>`
 always means the **Arduino** pin. A port name must be written with its `P`:
 `PD7` is Arduino D6, not D7. If a file uses bare port-style names such as
 `B4`, `C6`, `E6` or `F7`, ask what was meant and don't guess.
@@ -88,7 +88,7 @@ Accepted forms:
 
 Chip pins 9–20 are power, I2C, address, reset and interrupt pins, and
 none of them is usable. Write `mcpPin(GPxn)` in the header whatever form
-the `.kbd` used.
+the `.kbish` used.
 
 ## 8049 socket (resolves to the pin on the controller that reaches it)
 

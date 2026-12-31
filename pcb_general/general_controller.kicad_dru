@@ -1,0 +1,8 @@
+(version 1)
+
+# Allow 0.15mm pad-to-pad clearance to accommodate 0201 (R_0201_0603Metric)
+# resistors whose inter-pad gap is 0.18mm - below the 0.2mm net-class default.
+(rule "SMD_0201_pad_clearance"
+   (constraint clearance (min 0.15mm))
+   (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('Resistor_SMD:R_0201_0603Metric')")
+)

@@ -77,6 +77,10 @@ The board is 101 x 36 mm, with four M3 mounting holes on a 93.5 x 29 mm
 rectangle. **The layout is an autorouted draft that hasn't been built or tested
 yet.**
 
+J1 takes either a vertical or a right-angle 2x17 box header without latches.
+Both use the same holes and pin numbers. With the right-angle one, the cable
+leaves through the bottom edge of the board.
+
 | J1 pins | Signal | Connected to |
 |---|---|---|
 | 1 | +5 V | Pro Micro VCC |

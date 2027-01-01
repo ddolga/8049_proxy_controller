@@ -118,6 +118,26 @@ These socket pins aren't wired on the board and are an error to use:
 T0 in particular needs a jumper, which is why the MAI's mux output was
 moved to GPA4.
 
+## General controller board (`pcb_general/`)
+
+This board has the same controller wiring, with a 34-pin header (J1) instead
+of the 8049 socket. IO0-IO30 are net names on the schematic, not names a
+`.kbish` file can use. Write the controller pin from this table.
+
+| J1 pin | J1 signal | Write in the `.kbish` file |
+|---|---|---|
+| 3-10 | IO0-IO7 | `GPB0`-`GPB7` |
+| 11-14 | IO8-IO11 | `GPA4`-`GPA7` |
+| 15, 16, 17, 18 | IO12, IO13, IO14, IO15 | `PM 10`, `PM 16`, `PM 14`, `PM 15` |
+| 19-22 | IO16-IO19 | `GPA0`-`GPA3` |
+| 23-26 | IO20-IO23 | `PM 18`-`PM 21` |
+| 28 | IO24 | `PM 4` |
+| 29, 30 | IO25, IO26 | `PM 0`, `PM 1` |
+| 31-34 | IO27-IO30 | `PM 6`-`PM 9` |
+
+J1 pin 1 is +5V, and pins 2 and 27 are GND. Arduino pins 0, 1 and 6-9 are
+wired to J1 here, so they need no jumper wire.
+
 ## Names a file can't use for its own lines
 
 All the pin spellings above are reserved: `D4`, `A0`, `PD4`, `TX`, `RX`,

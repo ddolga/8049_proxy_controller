@@ -66,6 +66,34 @@ the files a PCB manufacturer needs. The exports already in `pcb/production/`
 and `pcb/pcbway_production/` are from an earlier revision and don't match the
 current layout, so don't order from them.
 
+### General controller board
+
+[`pcb_general/`](pcb_general/) is a second board with the same Pro Micro and
+MCP23017 circuit, for keyboards that don't have an 8049 socket. A 34-pin (2x17)
+box header brings out every free controller pin, and a keyboard leaves the ones
+it doesn't need unwired. The firmware is the same for both boards.
+
+The board is 66 x 45 mm, with four M3 mounting holes. **The layout is an
+autorouted draft that hasn't been built or tested yet.**
+
+| J1 pins | Signal | Connected to |
+|---|---|---|
+| 1 | +5 V | Pro Micro VCC |
+| 2, 27 | GND | |
+| 3-10 | IO0-IO7 | MCP23017 GPB0-GPB7 |
+| 11-14 | IO8-IO11 | MCP23017 GPA4-GPA7 |
+| 15-18 | IO12-IO15 | Pro Micro (Arduino) 10, 16, 14, 15 |
+| 19-22 | IO16-IO19 | MCP23017 GPA0-GPA3 |
+| 23-26 | IO20-IO23 | Pro Micro (Arduino) 18, 19, 20, 21 |
+| 28-34 | IO24-IO30 | Pro Micro (Arduino) 4, 0, 1, 6, 7, 8, 9 |
+
+IO0-IO30 are only the net names on the board. A `.kbish` file names the
+controller pin instead, as listed in the
+[pin reference](.claude/skills/kbish/pins.md).
+
+RN1 is an optional pull-down network on IO0-IO7. Leave it out unless a keyboard
+drives those lines high and lets them float when idle.
+
 ## Keyboards
 
 | Keyboard | Environment | Status |
@@ -161,5 +189,6 @@ main pin and scan checks at compile time (`include/kbd_config_checks.h`).
 | `include/` | The configuration types and compile-time checks |
 | `keyboards/` | One folder per keyboard: the `.kbish` file and its generated header |
 | `.claude/skills/kbish/` | The Kbish reference and conversion skill |
-| `pcb/` | The KiCad project for the proxy board |
+| `pcb/` | The KiCad project for the 8049 proxy board |
+| `pcb_general/` | The KiCad project for the general 34-pin board |
 | `docs/` | The Kbish logo and the Pro Micro pinout |

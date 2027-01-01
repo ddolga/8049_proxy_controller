@@ -73,8 +73,9 @@ MCP23017 circuit, for keyboards that don't have an 8049 socket. A 34-pin (2x17)
 box header brings out every free controller pin, and a keyboard leaves the ones
 it doesn't need unwired. The firmware is the same for both boards.
 
-The board is 66 x 45 mm, with four M3 mounting holes. **The layout is an
-autorouted draft that hasn't been built or tested yet.**
+The board is 101 x 36 mm, with four M3 mounting holes on a 93.5 x 29 mm
+rectangle. **The layout is an autorouted draft that hasn't been built or tested
+yet.**
 
 | J1 pins | Signal | Connected to |
 |---|---|---|
